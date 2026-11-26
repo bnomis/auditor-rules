@@ -1,0 +1,6 @@
+api = "1.0"
+
+[source]
+auditor = "0.3.0"
+commit = "adf62f5a19f1d995f4d8f1dec0bde1eac4fc7a24"
+date = "2026-11-26"

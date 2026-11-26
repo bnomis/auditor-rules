@@ -1,0 +1,161 @@
+# One rule directory name per line. Comment a line out with # to leave that rule out.
+# Remove the # from a commented rule to add it.
+
+## documentation: Documentation, specs and user guides that match the code
+doc1  # AGENTS.md project structure
+doc2  # AGENTS.md tools and libraries list
+doc3  # README.md and AGENTS.md
+doc4  # Specs match implementation
+doc5  # User docs match implementation
+spec-api-signature-drift  # A spec API signature that differs from the source
+
+## duplication: Repeated code, literals, calls and side effects
+a15  # Duplicate constructor / serialisation logic
+duplicate-call-sequence  # Two functions share a long call skeleton
+duplicate-side-effect-per-target  # Two methods of a class sink to the same attribute target
+literal-duplication  # A string-literal collection repeated across files
+paired-sibling-helpers  # Identical function bodies in two or more files
+recompile-duplication  # The same regex constant name in two files
+redundant-sink-caller-plus-callee  # A caller repeats its helper's sink call
+
+## error-handling: Exception envelopes, domain errors, Raises sections, logging of failures
+a1  # External call envelope
+a11  # Exhaustion via assert_never
+a12  # assert misuse
+a16  # CLI entry envelope
+a19  # Wrong logger level for broad-except
+a2  # Except tuple coverage
+a22  # Fall-through after partial handling
+a3  # Domain-error layering
+a4  # Docstring `Raises` accuracy
+assert-never-missing  # A string dispatch that does not end in assert_never
+asymmetric-exception-translation  # A helper whose every caller translates its exceptions
+bare-except-in-module-with-narrow-errors  # A module that mixes broad excepts with narrow error tuples
+broad-except-wrong-level  # A broad except handler that logs below exception level
+cli-entry-missing-error-envelope  # A CLI entry point with no error envelope beside siblings that have one
+docstring-raises-mismatch  # A docstring that names a different error from the one the body raises
+except-interpolation  # A caught exception interpolated into a new message
+failure-as-absence  # A caught exception or non-200 that returns a clean empty value
+filesystem-envelope-gap  # A narrow except around a filesystem-touching call that omits OSError
+filesystem-op-without-envelope  # A public entry point that touches the filesystem outside any try
+inconsistent-error-translation  # One domain error translated to different classes by different callers
+layer-has-domain-error-raises-stdlib  # A stdlib raise in a package that defines a domain error
+logger-exception-graceful-degradation  # A handler that logs with logger.exception then returns a default
+missing-raises-section  # A function that raises a project error with no Raises section
+mixed-raise-types  # A function that raises stdlib and project errors together
+raises-section-drift  # A Raises section that disagrees with the domain errors reaching the caller
+sibling-errors-no-common-base  # Error classes in one errors module with no shared parent
+silent-broad-except  # A broad except handler that neither logs nor re-raises
+std-error-handling  # Error handling
+std-exception-syntax  # Exception syntax
+std-logging  # Logging
+std-logging-exceptions  # Logging exceptions
+translator-envelope-gap  # A translating envelope whose except tuple omits an error its call raises
+try-wrapping-with-block-too-broad  # A handler that re-runs the work of the with block it wraps
+
+## imports: Import style, declared dependencies and package layering
+as-import  # An import with an `as` alias, where the project bans it
+d1  # Declared in pyproject
+d2  # Unused declarations
+from-import  # A from-import outside an __init__.py
+in-function-import  # An import inside a function
+layering-violation  # An upward import against the declared package layering
+std-imports-in-init-files  # imports in `__init__.py` files
+std-no-as-imports  # No 'as' imports
+unused-submodule-import  # A dotted import whose name the file never uses
+
+## module-surfaces: Public surfaces, __init__ files, re-exports and shims
+a17  # Public-surface drift
+annotated-all-assignment  # An annotated `__all__` in a project that guards `__all__`
+def-class-in-init  # A top-level def or class in an __init__.py
+empty-init-while-siblings-export  # An empty subpackage init beside exporting siblings
+migration-shim-consumer  # A consumer that imports through a re-export shim
+passthrough-shim  # A module-level function that only forwards to another call
+reexport-in-non-init  # A re-export assignment in a file other than an __init__.py
+std-clean-init-py-files  # Clean `__init__.py` files
+
+## performance: Cost per request, hot paths and repeated expensive work
+a14  # Repeated computation per request
+a18  # Hot-path setup
+a24  # Identity of subprocess / shell-out calls
+callback-hotpath-io  # Per-event I/O in a training callback
+p1  # O(n^2) on real-size inputs
+p2  # Blocking I/O in hot paths
+p3  # Repeated expensive computation per request
+subprocess-without-memoisation  # A subprocess call in a function that is not memoised
+
+## project-hygiene: Dependencies, lockfile, tooling versions and project files
+d3  # Lockfile coherence
+lockfile-drift  # A lockfile out of date or unverifiable
+ruff-version-drift  # The audit ruff differs from the pre-commit pin
+s4  # Project-specific rule files
+std-before-committing-and-pushing  # Before committing and pushing
+std-commands  # Commands
+std-critical-rules  # Critical rules
+std-dependencies-python-version  # Python version
+std-project-structure  # Project structure
+std-python-version  # Python version
+std-the-lockfile  # The lockfile
+
+## security: Secrets, input validation, injection, path traversal and PII
+sec1  # Secrets in source
+sec2  # Input validation at system boundaries
+sec3  # Command injection
+sec4  # Path traversal
+sec5  # PII in logs
+
+## state-and-effects: Mutation, purity, side effects and shared state
+a13  # Same value to multiple structural slots
+a20  # Mutable module-level singleton
+a21  # Lazy init race
+a23  # Discarded multi-return
+a25  # Shallow immutable wrapper
+a5  # Two sources of truth
+a6  # Stage method dual-path
+a7  # Constructor purity
+a8  # Late dataclass mutation
+a9  # Pure-named function side effects
+build-name-has-side-effect  # A build or compute function that reads the clock or runs a process
+constructor-disk-io  # Disk I/O inside a constructor
+dataclass-optional-always-set  # An optional dataclass field that every construction sets
+dead-local-init  # A local initialised and then always overwritten
+discarded-tuple-return  # A call whose tuple result is discarded
+get-container-default-then-method-call  # A `.get(key, {})` default whose result is later called as if never None
+mutable-members-in-immutable-wrapper  # An immutable wrapper that holds mutable members
+mutable-module-level-exported  # A mutable module-level container read from another module
+mutable-store-without-copy  # A constructor that stores a dict or list parameter by reference
+parameter-mutation-in-pure-function  # A function named as pure that mutates its argument
+pure-name-has-side-effect  # A function named as a query that does I/O
+return-shadows-instance-attr  # A method that returns a divergent copy of an instance attribute
+silent-self-mutation  # A method that quietly reassigns state its caller supplied
+
+## style-and-naming: Naming, ordering, annotations, comments and formatting
+a10  # Predicate semantics
+bare-nonbuiltin-generic-annotation  # A bare non-builtin generic in an annotation
+bare-parametric-annotation  # A bare builtin generic in an annotation
+duplicated-word  # The same word twice in a row in a comment or string
+leading-underscore-binding  # A leading-underscore parameter or bound name
+legacy-formatting-percent  # C-printf formatting in a Python string
+non-alphabetical-dict-keys  # A module-level dict whose string keys are not in sorted order
+non-alphabetical-literal  # A module-level string collection not in sorted order
+phase-section-doc-reference  # A numbered Phase or Section reference in a docstring or comment
+ruff  # Lint and format findings from ruff
+s1  # Type annotations on every signature
+s2  # PascalCase / UPPER_SNAKE / lower_snake
+s3  # TYPE_CHECKING block placement
+std-alphabetical-ordering  # Alphabetical ordering
+std-comments  # Comments
+std-data-structures  # Data structures
+std-naming  # Naming
+std-no-leading-underscores  # No leading underscores
+std-string-formatting  # String formatting
+std-type-annotations  # Type annotations
+text-patterns  # A source line that matches a text pattern
+typing-deprecated-alias  # A `typing` alias that PEP 585 deprecated
+underscore-forloop-target-read  # A leading-underscore loop target read inside the loop
+underscore-unpack-target-read  # An unpacked leading-underscore name that is later read
+
+## testing: Test coverage and balance
+t1  # Test coverage of branchy logic
+t2  # Property-based tests
+t3  # Integration vs unit balance
